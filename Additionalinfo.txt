@@ -1,0 +1,202 @@
+⭐ Why Google Gives Data Quickly for Popular Exams
+
+1.Popular exams = HIGH search volume
+
+Examples:
+UPSC
+SSC
+NEET
+CAT
+
+Because millions of searches exist, Google already has pre-aggregated trend buckets.
+
+So:
+Google doesn’t need to do deep computation
+Data is already stored in Google’s cache
+It returns the graph instantly (1–2 seconds)
+
+In simple words:
+Google has enough data → so it shows results immediately.
+
+2.Why Google Gives Data SLOWLY or NOT AT ALL for Non-Popular Exams
+
+Non-popular exams = LOW search volume
+
+Examples:
+Small state-level exams
+Very niche exams
+New exams
+Hindi searches with low volume
+Google has very little data, so it must:
+
+1️⃣ Check more data sources (Web, logs, queries)
+2️⃣ Aggregate many small search buckets
+3️⃣ Apply privacy filters (to hide too-small searches)
+4️⃣ Normalize and smooth the curve
+
+These steps take more time.
+
+⚠ And if the data is too low:
+Google intentionally returns:
+empty graph
+0 values
+“Not enough data”
+very long loading times
+
+Why?
+Because Google cannot show data that might reveal behavior of only a few people (privacy rule).
+
+In simple words:
+
+Google doesn’t have enough data → so it delays, struggles, or hides it.
+
+3.You’ll Notice This Pattern Clearly
+Exam Type	Google Trends Behavior
+Very popular (UPSC, SSC, NEET)	Loads in 1 second
+Moderately popular	Loads in 2–5 seconds
+Low popularity	Takes long time, sometimes errors
+Very low popularity	No data returned
+
+This is EXACTLY why your script:
+loads UPSC instantly
+loads state exams slowly
+sometimes gets 429 for low-volume exams
+
+
+4.Technical Reason (Short)
+
+Google has multi-level caching.
+Popular queries = stored in fast cache
+→ fast and complete
+Rare queries = require real-time computation
+→ slow or incomplete
+
+5.Conclusion (One Line)
+
+Google gives data quickly for popular exams because the data already exists in the cache with high volume.
+For non-popular exams, Google must compute and filter the data in real time, so it is slow or sometimes unavailable.
+
+---------------------------------------------------------------------------------------------------------------------------------------
+
+⭐ WHY LOW-VOLUME (NON-POPULAR) KEYWORDS CAUSE 429 ON GOOGLE TRENDS
+
+429 is not only rate limiting.
+It also means:
+
+“Google suspects you're scraping or automating.”
+And guess what triggers that suspicion?
+
+1.Low-volume / niche / uncommon keywords.
+
+Let me explain exactly how.
+
+i. Google Identifies “Bot-like” Keywords
+Popular keywords (UPSC, SSC, IPL) = millions of human searches.
+Google expects many requests for these keywords, so when you ask:
+UPSC, India
+it’s normal → human-like.
+
+But when you ask:
+State Handloom Department Grade 3 Exam 2022 Answer Key
+or something niche & low volume…
+
+Google says:
+
+“No human searches this so often.
+The request is probably from a bot.”
+
+So even 1 request can be flagged.
+
+ii. Low-Volume Keywords Trigger Google’s Privacy Filters
+
+For non-popular exams, Google must:
+search deep logs
+filter out small numbers
+hide too-small search counts
+check privacy thresholds
+This requires extra computation.
+
+If the keyword has almost zero search volume, Google tries to fetch data from deeper sources.
+
+High computation + repeated blocks =
+Google thinks you're scraping → returns 429.
+
+iii. Google Uses “Uniqueness Score” to Detect Bots
+
+This is the most important part.
+Google Trends tracks:
+
+How common or rare is the keyword?
+
+Popular keyword = low risk
+→ fast OK response
+→ no suspicion
+
+Rare keyword = high risk
+→ Google thinks only scrapers request rare keywords
+→ triggers anti-bot protection
+→ returns 429 even if it’s your FIRST request
+
+iv. Multiple Rare Keywords in One Payload = Guaranteed 429
+
+If you send:
+
+Keywords = [“XYZ exam”, “ABCD exam”, “LMNOP exam”]
+Region = IN-RJ
+Frequency = Daily
+Timeframe = 5 years  (60 day window)
+
+
+Google’s anti-bot system sees this as:
+too many low-volume queries
+suspicious packet
+no real user behavior matches this
+“bot detected”
+➡ Instant 429
+
+v. Why UPSC Never Gives 429 but XYZ Small Exam Does
+
+UPSC = extremely normal human behavior
+Every day millions of users search it
+Google trusts this pattern
+
+But if you search:
+
+“Mizoram state recruitment assistant 2018”
+
+“XYZ Polytechnic CET Mock test 2020”
+
+“Odisha clerk typist rural 2021 exam”
+
+“Punjab teacher music grade 2 exam”
+
+The system says:
+“Only bots fetch these long-tail exam keywords programmatically.”
+So it blocks you faster.
+
+vi. Google Uses Keyword Entropy Detection
+
+Entropy = how rare, unusual or “weird” the keyword is.
+Low-entropy (common) keywords → SAFE
+High-entropy (rare/niche) keywords → SUSPICIOUS
+429 is triggered more by keyword entropy than number of requests.
+
+vii. IP Reputation Gets Damaged by Low-Volume Requests
+
+Each 429 reduces your IP credibility.
+
+After many low-volume hits:
+Google marks your IP as "scraper"
+Even high-volume keywords start getting 429
+
+That’s why your system suddenly stops working some days.
+
+⭐ Final Summary:
+
+Low-volume exams cause 429 because:
+Google rarely sees humans search these
+When a scraper hits them, it looks suspicious
+Google’s anti-bot filter blocks immediately
+Popular keywords never raise suspicion
+Low-volume = high entropy = high risk
+Even 1 request can cause 429 if keyword is rare
